@@ -1,0 +1,6 @@
+ddgs
+requests
+beautifulsoup4
+python-dotenv
+google-genai
+streamlit
