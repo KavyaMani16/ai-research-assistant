@@ -3,13 +3,19 @@
 
 An AI-powered research assistant that searches the web for relevant information, summarizes research findings, and generates structured research reports using generative AI.
 
+## Live Demo
+
+Try the deployed application:
+
+[Launch AI Research Assistant](https://ai-research-assistant-nc4xa7lubx8qgjqcjlguhg.streamlit.app/)
+
 ## Features
 
 - **Web Research:** Searches for relevant information using DuckDuckGo.
 - **Source Retrieval:** Fetches webpage content and reports whether a page could be retrieved successfully.
-- **AI Summarization:** Summarizes research findings using the Gemini API.
-- **Report Generation:** Creates a structured report with key findings, opportunities, risks, limitations, conclusion, and sources.
-- **Interactive Interface:** Provides a simple web interface built with Gradio.
+- **AI Summarization:** Summarizes research findings using the Google Gemini API.
+- **Report Generation:** Creates structured reports containing key findings, opportunities, risks, limitations, conclusions, and sources.
+- **Interactive Interface:** Provides a web interface built with Streamlit.
 
 ## Workflow
 
@@ -17,13 +23,13 @@ An AI-powered research assistant that searches the web for relevant information,
 2. The research agent searches for relevant sources.
 3. The summarization agent summarizes the collected information.
 4. The report-writing agent generates the final research report.
-5. View the report in the Gradio interface.
+5. View the report in the Streamlit interface.
 
 ## Technologies Used
 
 - Python
 - Google Gemini API
-- Gradio
+- Streamlit
 - DuckDuckGo Search (`ddgs`)
 - Requests
 - Beautiful Soup
@@ -38,21 +44,20 @@ ai-research-assistant/
 ├── report_writer.py
 ├── main.py
 ├── app.py
-├── test_summarizer.py
-├── test_report_writer.py
-├── .env
+├── streamlit_app.py
+├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
 
-Note: The `.env` file stores the API key locally and must not be uploaded to GitHub.
+Note: The `.env` file stores the API key locally and must not be uploaded to GitHub. Configure the API key securely using Streamlit Community Cloud secrets for the deployed application.
 
 ## Setup and Installation
 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/KavyaMani16/ai-research-assistant.git
 cd ai-research-assistant
 ```
 
@@ -71,7 +76,7 @@ Activate it on Windows PowerShell:
 ### 3. Install dependencies
 
 ```bash
-pip install ddgs requests beautifulsoup4 python-dotenv google-genai gradio
+pip install -r requirements.txt
 ```
 
 ### 4. Configure the API key
@@ -86,13 +91,19 @@ Replace the placeholder with your own Gemini API key. Never publish the key.
 
 ### 5. Run the application
 
+To run the Streamlit interface:
+
+```bash
+streamlit run streamlit_app.py
+```
+
+To run the original Gradio interface:
+
 ```bash
 python app.py
 ```
 
-Open the local URL displayed in the terminal to use the application.
-
-To run the command-line version instead:
+To run the command-line version:
 
 ```bash
 python main.py
@@ -102,8 +113,8 @@ python main.py
 
 - Search results and webpage accessibility depend on external websites and search services.
 - Some websites may block automated access.
-- AI-generated summaries and reports may contain errors and should be checked against the original sources.
-- Successful webpage retrieval does not guarantee that the information is accurate.
+- AI-generated summaries and reports may contain errors and should be checked against original sources.
+- Successful webpage retrieval does not guarantee that information is accurate.
 
 ## Future Improvements
 
